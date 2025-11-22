@@ -1,0 +1,18 @@
+---
+# https://taskfile.dev
+version: '3'
+
+includes:
+    k8s: ./tasks/k8s.yaml
+
+dotenv: [.env]
+
+tasks:
+    default:
+        cmds:
+            - echo "Hello world!"
+
+    devcontainer:
+        desc: Test devcontainer changes
+        cmds:
+            - docker build -t devcontainer -f ./.devcontainer/Dockerfile .
